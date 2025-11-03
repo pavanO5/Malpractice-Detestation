@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malpractice Detection</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      background-color: #0052cc;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1rem;
+    }
+
+    form {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h2 {
+      color: #0052cc;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      background-color: #0052cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #003f99;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #555;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Malpractice Detection System</h1>
+  </header>
+
+  <main>
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+      <h2>Select Mode</h2>
+
+      <label for="mode">Choose Testing Mode:</label>
+      <select name="mode" id="mode" required onchange="toggleInputs()">
+        <option value="">-- Select an Option --</option>
+        <option value="image">Upload Image Folder</option>
+        <option value="video">Upload Video</option>
+        <option value="webcam">Use Webcam</option>
+      </select>
+
+      <!-- Folder Upload Section -->
+      <div id="image-upload" style="display:none;">
+        <label for="images">Select an Image Folder:</label>
+        <input type="file" id="images" name="images" webkitdirectory multiple accept="image/*">
+        <small style="color:#777;">Tip: Select the folder directly (Chrome/Edge only)</small>
+      </div>
+
+      <!-- Video Upload Section -->
+      <div id="video-upload" style="display:none;">
+        <label for="video">Upload Video File:</label>
+        <input type="file" name="video" id="video" accept="video/*">
+      </div>
+
+      <p style="text-align:center;">
+        <button type="submit" class="btn">Run Detection</button>
+      </p>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2025 Malpractice Detection Project
+  </footer>
+
+  <script>
+    function toggleInputs() {
+      const mode = document.getElementById('mode').value;
+      document.getElementById('image-upload').style.display = (mode === 'image') ? 'block' : 'none';
+      document.getElementById('video-upload').style.display = (mode === 'video') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
